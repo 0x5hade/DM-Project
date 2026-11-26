@@ -19,7 +19,6 @@ bool canMerge=1;
 vector<string> Data;
 map<char, set<ll>> vertical;
 vector<map<set<char>,set<ll>>> frequent;
-//vector< pair< pair<set<char>,set<char>> , pair<ld,ld> > > all_rules;
 vector<tuple<set<char>,set<char>,ld,ld>> all_rules;
 
 set<char> merge_itemset(set<char> x, set<char> y){
@@ -33,9 +32,6 @@ set<char> merge_itemset(set<char> x, set<char> y){
 set<ll> merge_TiD(set<ll> x, set<ll> y){
     set<ll> merged;
     for(auto c1:x){
-        /*for(auto c2:y){
-            if(c1==c2) merged.insert(c1);
-        }*/
         if (y.count(c1)>0) merged.insert(c1);
     }
     return merged;
@@ -80,7 +76,6 @@ void pre(){
 
 void to_vertical(){
     for(ll i=1;i<Data.size();++i){
-        //ll cur_id = Data[i][0]-'0';
         ll cur_id=0;
         ll ind=0;
         while (Data[i][ind]>='0' && Data[i][ind]<='9') {
@@ -88,9 +83,8 @@ void to_vertical(){
             cur_id+=(Data[i][ind]-'0');
             ind++;
         }
-        for(ll j=ind;j<Data[i].size();++j){
-            if(Data[i][j]==',' || Data[i][j]=='"') continue;
-            vertical[Data[i][j]].insert(cur_id);
+        for(ll j=1;j<Data[i].size();++j){
+            if(isalpha(Data[i][j])) vertical[Data[i][j]].insert(cur_id);
         }
     }
 }
@@ -98,8 +92,6 @@ void to_vertical(){
 void get_frequent_itemsets(){
     map<set<char>, set<ll>> cur_lvl;
     for(auto[Item,Ids]:vertical){
-        /*set<char> tmp;
-        tmp.insert(x);*/
         if(Ids.size()>=min_support) cur_lvl[{Item}] = Ids;
     }
     while(!cur_lvl.empty()){
@@ -217,8 +209,11 @@ void print_strong_rules(){
 
 int main(){
     //test("in.txt", "out.txt");
-    ios_base::sync_with_stdio(0), cin.tie(0), cout.tie(0);
-    
+    // ios_base::sync_with_stdio(0), cin.tie(0), cout.tie(0);
+    cout<<"Enter the minimum Support percentage: ";
+    cin>>min_support_frac;
+    cout<<"\n Enter the minimum confidence: ";
+    cin>>min_confidence;
     #if USE_EXCEL
     pre_excel();
     #else
