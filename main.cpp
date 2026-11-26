@@ -65,9 +65,10 @@ void pre_excel() {
 }
 
 void pre(){
-    freopen("../data/Horizontal_Format.csv", "r", stdin);
+    ifstream file;
+    file.open("../data/Horizontal_Format.csv", ios::in);
     string s;
-    while(getline(cin, s)){
+    while(getline(file, s)){
         Data.push_back(s);
     }
     NumTransactions = Data.size()-1;
